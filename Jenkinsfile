@@ -16,7 +16,9 @@ pipeline {
             steps {
                 sh 'sleep 3'
                 sh 'curl http://localhost:5000/crash'
-                sh 'python3 ai_analyzer.py'
+                withCredentials([string(credentialsId: 'groq-api-key', variable: 'GROQ_API_KEY')]) {
+                    sh '/opt/ai-venv/bin/python ai_analyzer.py'
+                }
             }
         }
     }
