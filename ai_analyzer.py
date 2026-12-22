@@ -1,10 +1,17 @@
+import os
 import subprocess
-from langchain_aws import ChatBedrock
+from langchain_openai import ChatOpenAI
 from crewai import Agent, Task, Crew
 
-logs = subprocess.check_output(["docker", "logs", "--tail", "30", "my-web-app"], stderr=subprocess.STDOUT).decode("utf-8")
+os.environ["OPENAI_API_KEY"] = os.getenv("GROQ_API_KEY", "")
+os.environ["OPENAI_API_BASE"] = "https://groq.com"
 
-llm = ChatBedrock(model_id="anthropic.claude-3-haiku-20240307-v1:0", region_name="us-east-1")
+logs = subprocess.check_output(
+    ["docker", "logs", "--tail", "30", "my-web-app"],
+    stderr=subprocess.STDOUT
+).decode("utf-8")
+
+llm = ChatOpenAI(model="llama-3.1-8b-instant")
 
 analyst = Agent(
     role="DevOps Log Analyst",
