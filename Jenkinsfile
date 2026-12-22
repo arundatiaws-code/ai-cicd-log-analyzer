@@ -15,7 +15,7 @@ pipeline {
         stage('Test & AI Log Check') {
             steps {
                 sh 'sleep 5'
-                sh 'curl -s http://172.17.0 || true'
+                sh 'curl -s http://172.17.0.' + '1:5000/crash || true'
                 withCredentials([string(credentialsId: 'groq-api-key', variable: 'GROQ_API_KEY')]) {
                     sh 'python3 ai_analyzer.py'
                 }
