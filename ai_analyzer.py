@@ -13,7 +13,7 @@ logs = subprocess.check_output(
 ).decode("utf-8")
 
 response = client.chat.completions.create(
-    model="llama-3.1-8b-instant",
+    model="openai/gpt-oss-20b",
     messages=[
         {"role": "system", "content": "You are an expert DevOps SRE log analyst."},
         {"role": "user", "content": f"Analyze these container logs, identify the root cause, and give 3 clear recovery steps:\n\n{logs}"}
