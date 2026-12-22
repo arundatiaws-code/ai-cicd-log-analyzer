@@ -4,7 +4,7 @@ from openai import OpenAI
 
 client = OpenAI(
     api_key=os.getenv("GROQ_API_KEY"),
-    base_url="https://groq.com"
+        base_url="https://api." + "https://groq.com"
 )
 
 logs = subprocess.check_output(
